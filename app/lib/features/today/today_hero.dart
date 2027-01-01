@@ -20,6 +20,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -793,6 +794,9 @@ class _WeekDay extends StatelessWidget {
   /// Opens this day.
   final VoidCallback onTap;
 
+  /// How wide the circle round the number is at the default text size.
+  static const double _circle = 30;
+
   @override
   Widget build(BuildContext context) {
     final scheme = theme.colorScheme;
@@ -830,19 +834,38 @@ class _WeekDay extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 5),
-            Container(
-              width: 30,
-              height: 30,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: isToday ? scheme.primary : Colors.transparent,
-                shape: BoxShape.circle,
+            // The circle grows with the text, up to the width of the cell,
+            // and past that the number shrinks to fit it. At a fixed 30 a
+            // two-digit date wrapped at 200% and lost its second digit, so
+            // the 28th read "2".
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: math.max(
+                  _circle,
+                  MediaQuery.textScalerOf(context).scale(_circle),
+                ),
               ),
-              child: Text(
-                date.dayNumber(context),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: isToday ? scheme.onPrimary : scheme.onSurface,
-                  fontWeight: isToday ? FontWeight.w700 : FontWeight.w500,
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: isToday ? scheme.primary : Colors.transparent,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        date.dayNumber(context),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: isToday ? scheme.onPrimary : scheme.onSurface,
+                          fontWeight: isToday
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),

@@ -18,6 +18,7 @@
 // half an hour in a line.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:period_tracker/core/date_utils.dart';
 import 'package:period_tracker/data/db/daos/settings_dao.dart';
@@ -609,6 +610,53 @@ void main() {
 
       await tester.pumpAndSettle();
     });
+  });
+
+  group('a date at a large text scale', () {
+    // The circle was a fixed 30 pixels, and at 200% a two-digit date wrapped
+    // inside it: the second digit went to a line below and was cut off, so the
+    // 28th read "2". Nothing overflowed, so nothing failed, and the golden
+    // recorded it.
+    for (final width in const <double>[360, 800]) {
+      testWidgets('is shown whole on a screen ${width.round()} wide', (
+        tester,
+      ) async {
+        tester.view.physicalSize = Size(width, 780);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          harness(
+            const LogScreen(),
+            database: db,
+            textScaler: const TextScaler.linear(2),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final context = tester.element(find.byType(LogScreen));
+
+        for (var i = 0; i < 7; i++) {
+          final date = sunday.addDays(i);
+          final number = date.dayNumber(context);
+          final text = find.descendant(
+            of: cellFor(tester, date),
+            matching: find.text(number),
+          );
+          final paragraph = tester.renderObject<RenderParagraph>(text);
+          final lines = paragraph
+              .getBoxesForSelection(
+                TextSelection(baseOffset: 0, extentOffset: number.length),
+              )
+              .map((box) => box.top)
+              .toSet();
+          expect(lines, hasLength(1), reason: '$number is split over lines');
+
+          final cell = tester.getRect(cellFor(tester, date));
+          final drawn = tester.getRect(text);
+          expect(drawn.left, greaterThanOrEqualTo(cell.left));
+          expect(drawn.right, lessThanOrEqualTo(cell.right));
+        }
+      });
+    }
   });
 
   group('at a large text scale', () {

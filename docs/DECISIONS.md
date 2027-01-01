@@ -2180,6 +2180,10 @@ that it can be turned.
    cases. What an arrow takes comes out of the dates: on a phone 360 wide, a
    date goes from about 47 pixels wide to about 38. That is under the 48 that
    Android recommends, as it already was, and above the 30 the circle needs.
+4. **The circle round a date grows with the text**, up to the width of its
+   column. It was a fixed 30, and at 200% a two-digit date wrapped inside it and
+   lost its second digit: the 28th read "2". That was there before the arrows,
+   and was found in the images retaken for them.
 
 ### Runner-up and why rejected
 
