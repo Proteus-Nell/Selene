@@ -16,6 +16,8 @@ import 'package:period_tracker/features/common/formatting.dart';
 import 'package:period_tracker/features/insights/insights_screen.dart';
 import 'package:period_tracker/features/log/log_screen.dart';
 import 'package:period_tracker/features/onboarding/onboarding_screen.dart';
+import 'package:period_tracker/features/report/problem_report.dart';
+import 'package:period_tracker/features/report/report_problem_screen.dart';
 import 'package:period_tracker/features/settings/settings_screen.dart';
 
 import 'harness.dart';
@@ -33,6 +35,13 @@ void main() {
     'calendar': const CalendarScreen(),
     'insights': const InsightsScreen(),
     'settings': const SettingsScreen(),
+    'report a problem': const ReportProblemScreen(),
+    'review report': const ReviewReportScreen(
+      report: ProblemReport(
+        subject: 'Selene problem report',
+        body: 'What went wrong:\nThe reminder was late.\n\nSelene 1.0.0',
+      ),
+    ),
   };
 
   for (final entry in screens.entries) {

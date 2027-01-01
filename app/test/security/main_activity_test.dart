@@ -19,6 +19,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:period_tracker/features/report/problem_report.dart';
 import 'package:period_tracker/notifications/notification_gateway.dart';
 
 File _repoFile(String relativePath) {
@@ -67,6 +68,16 @@ void main() {
       isFalse,
       reason: 'MainActivity still extends FlutterActivity',
     );
+  });
+
+  test('the device channel is answered on the name a report asks on', () {
+    // A problem report names the Android version (ADR-0032). If the two names
+    // drifted apart nothing would fail: every report would quietly go without
+    // it.
+    expect(source, contains('"$deviceChannelName"'));
+    expect(source, contains('"androidVersion" -> result.success('));
+    expect(source, contains('Build.VERSION.RELEASE'));
+    expect(source, contains('import android.os.Build'));
   });
 
   group('the time zone channel', () {

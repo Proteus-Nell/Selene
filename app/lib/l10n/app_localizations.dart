@@ -262,6 +262,18 @@ abstract class AppLocalizations {
   /// **'Back to today'**
   String get logWeekBackToToday;
 
+  /// No description provided for @logWeekPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get logWeekPrevious;
+
+  /// No description provided for @logWeekNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get logWeekNext;
+
   /// Announced when the date row pages, so a screen reader user knows which week is on screen.
   ///
   /// In en, this message translates to:
@@ -3941,6 +3953,144 @@ abstract class AppLocalizations {
   /// **'Prediction model {version}'**
   String settingsModelVersion(String version);
 
+  /// No description provided for @reportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a problem'**
+  String get reportTitle;
+
+  /// No description provided for @reportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a report and send it from your email app.'**
+  String get reportSubtitle;
+
+  /// No description provided for @reportProblemLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What went wrong?'**
+  String get reportProblemLabel;
+
+  /// No description provided for @reportProblemMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what went wrong.'**
+  String get reportProblemMissing;
+
+  /// No description provided for @reportContextLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What were you doing, and on which phone?'**
+  String get reportContextLabel;
+
+  /// No description provided for @reportContextHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get reportContextHelper;
+
+  /// No description provided for @reportWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not include anything you have recorded in the app.'**
+  String get reportWarning;
+
+  /// No description provided for @reportReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review report'**
+  String get reportReview;
+
+  /// No description provided for @reportReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review report'**
+  String get reportReviewTitle;
+
+  /// No description provided for @reportReviewIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the complete report. Nothing is sent until you press Send in your email app.'**
+  String get reportReviewIntro;
+
+  /// No description provided for @reportToLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get reportToLabel;
+
+  /// No description provided for @reportSubjectLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get reportSubjectLabel;
+
+  /// No description provided for @reportMessageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Message'**
+  String get reportMessageLabel;
+
+  /// No description provided for @reportAddressNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The project will see the email address you send from. To keep it private, send from an alias address.'**
+  String get reportAddressNote;
+
+  /// No description provided for @reportOpenEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Open email app'**
+  String get reportOpenEmail;
+
+  /// No description provided for @reportCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy report'**
+  String get reportCopy;
+
+  /// No description provided for @reportCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Report copied.'**
+  String get reportCopied;
+
+  /// No description provided for @reportEmailFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'No email app could be opened. Copy the report and send it another way.'**
+  String get reportEmailFailed;
+
+  /// The subject line of the email. It can show in a notification on the sender's phone, so it says nothing about cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'Selene problem report'**
+  String get reportSubject;
+
+  /// No description provided for @reportBodyProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'What went wrong:'**
+  String get reportBodyProblem;
+
+  /// No description provided for @reportBodyContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Context:'**
+  String get reportBodyContext;
+
+  /// No description provided for @reportBodyApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Selene {version}'**
+  String reportBodyApp(String version);
+
+  /// No description provided for @reportBodyAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android {version}'**
+  String reportBodyAndroid(String version);
+
   /// No description provided for @privacyHeading.
   ///
   /// In en, this message translates to:
@@ -3950,85 +4100,85 @@ abstract class AppLocalizations {
   /// No description provided for @privacyOnDeviceTitle.
   ///
   /// In en, this message translates to:
-  /// **'We do not collect your information'**
+  /// **'Personal information we collect'**
   String get privacyOnDeviceTitle;
 
   /// No description provided for @privacyOnDeviceBody.
   ///
   /// In en, this message translates to:
-  /// **'The app has no internet permission, no account, no analytics, no advertising and no crash reporting, and a check on every release refuses to build one that asks for the internet. Everything you record stays on your phone, under your control, and none of it reaches us.'**
+  /// **'The app does not collect personal information. It has no internet permission, no account, no analytics, no advertising and no crash reporting. The information you record is stored on your phone, under your control, and is not transmitted to us or to any third party. Each release is checked automatically and cannot be built if it requests the internet permission. We receive personal information only if you email us, for example with a problem report: your email address and the contents of your message.'**
   String get privacyOnDeviceBody;
 
   /// No description provided for @privacySharingTitle.
   ///
   /// In en, this message translates to:
-  /// **'It leaves your phone only when you choose'**
+  /// **'How we share your personal information'**
   String get privacySharingTitle;
 
   /// No description provided for @privacySharingBody.
   ///
   /// In en, this message translates to:
-  /// **'Two things send anything anywhere, and only when you ask. An export saves a backup, or a summary for a doctor, wherever you choose. A web search opens in your browser, after the app tells you exactly which words will be searched, and your browser may keep it in its history.'**
+  /// **'We do not sell or share personal information. Information leaves your phone only at your request, in one of three ways. You may export a backup, or a summary for a doctor, to a location you select. You may request a web search from certain screens: the app displays the exact search terms and asks for your confirmation before it opens your browser. The search is performed by your browser, is subject to the privacy policies of your browser and of the search provider, and may be retained in your browser history. You may also send a problem report: the app displays the complete report before it opens your email app, and adds only the versions of the app and of Android to what you write. The report is processed by your email provider and by ours, which is Google.'**
   String get privacySharingBody;
 
   /// No description provided for @privacyEncryptedTitle.
   ///
   /// In en, this message translates to:
-  /// **'The database is encrypted, with a key the phone keeps'**
+  /// **'Security'**
   String get privacyEncryptedTitle;
 
   /// No description provided for @privacyEncryptedBody.
   ///
   /// In en, this message translates to:
-  /// **'Everything you record is kept in the app\'s private storage, in a database file encrypted with a key held by Android\'s secure key store. The key never leaves the phone and is not in your exports, so a copy of the file on its own cannot be read. Scheduled reminders are the one exception: until they are due, Android keeps their wording, which can name the predicted dates or a medicine, outside the encrypted file. Encryption does not protect an unlocked phone. Anyone using it can open the app and read what you recorded unless the app lock is on, and someone with full control of the phone, through root access or a forensic tool, may be able to use the key the way the app does.'**
+  /// **'The information you record is stored in the app\'s private storage, in a database encrypted with a key held by Android\'s secure key store. The key does not leave the phone and is not in your exports, so a copy of the database file alone cannot be read. Scheduled reminders are an exception: until they are due, Android stores their wording, which may include predicted dates or the name of a medicine, outside the encrypted file. Encryption does not protect an unlocked phone. Any person using an unlocked phone can open the app and read your records unless the app lock is enabled. A person with full control of the phone, through root access or a forensic tool, may be able to use the key in the same way as the app.'**
   String get privacyEncryptedBody;
 
   /// No description provided for @privacyBackupTitle.
   ///
   /// In en, this message translates to:
-  /// **'Nothing is copied off the phone'**
+  /// **'Cloud backup and device transfer'**
   String get privacyBackupTitle;
 
   /// No description provided for @privacyBackupBody.
   ///
   /// In en, this message translates to:
-  /// **'Android\'s cloud backup and device-to-device transfer are switched off for the app, so your records are never copied to a Google account or to a new phone. If you lose the phone, they are gone unless you exported them.'**
+  /// **'Android\'s cloud backup and device-to-device transfer are disabled for the app. Your records are not copied to a Google account or to a new phone. If the phone is lost, records that have not been exported cannot be recovered.'**
   String get privacyBackupBody;
 
   /// No description provided for @privacyDeletionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Deleting really deletes'**
+  /// **'Retention and deletion'**
   String get privacyDeletionTitle;
 
   /// No description provided for @privacyDeletionBody.
   ///
   /// In en, this message translates to:
-  /// **'You can delete a single day, condition or medicine at any time. Delete everything removes every record and reclaims the space, so the deleted entries are not left readable in the file. Uninstalling the app deletes everything it stored on the phone.'**
+  /// **'Your records remain on your phone until you delete them. You may delete an individual day, condition or medicine at any time. The Delete everything option removes all records and reclaims the storage space, so that deleted entries do not remain readable in the file. Uninstalling the app deletes all information it stored on the phone. Exported files are not affected and remain where you saved them until you delete them. A problem report you email to us is used only to investigate the problem and to reply, and is deleted once the problem is resolved and within 12 months at the latest.'**
   String get privacyDeletionBody;
 
   /// No description provided for @privacyLogsTitle.
   ///
   /// In en, this message translates to:
-  /// **'The activity log holds nothing you recorded'**
+  /// **'Activity log'**
   String get privacyLogsTitle;
 
   /// No description provided for @privacyLogsBody.
   ///
   /// In en, this message translates to:
-  /// **'The app keeps a short log of what it did, such as \"a prediction was computed\" with a count of cycles. It stays on the phone, only in memory, so it is cleared when the app stops. You can read it and clear it in Settings.'**
+  /// **'The app maintains a short log of its own operations, for example \"a prediction was computed\" together with a count of cycles. The log does not contain the information you record. It is held in memory on the phone and is cleared when the app stops. You may view and clear it in Settings.'**
   String get privacyLogsBody;
 
   /// No description provided for @privacyExportTitle.
   ///
   /// In en, this message translates to:
-  /// **'Exports are yours to look after'**
+  /// **'Exported files'**
   String get privacyExportTitle;
 
   /// No description provided for @privacyExportBody.
   ///
   /// In en, this message translates to:
-  /// **'An exported backup is a readable file wherever you save it, unless you protect it with a passphrase when you export it. A protected backup opens only with that passphrase, and nobody can recover a forgotten one. Once a backup is saved, it is under your control and the control of wherever you keep or send it.'**
+  /// **'An exported backup is a readable file unless you protect it with a passphrase at the time of export. A protected backup can be opened only with that passphrase, and a forgotten passphrase cannot be recovered. A summary for a doctor is a readable file and does not include intercourse. Once saved, an exported file is under your control and that of any service or person with whom you store or share it.'**
   String get privacyExportBody;
 
   /// No description provided for @bootstrapRecoveredTitle.

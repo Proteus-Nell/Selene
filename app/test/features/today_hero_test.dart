@@ -26,6 +26,15 @@ import 'harness.dart';
 /// Six cycles of 28 days: a window first predicted on days 28 to 30.
 const List<int> _sixRegular = <int>[28, 28, 28, 28, 28, 28];
 
+/// The chevron on the phase note, and not the date row's next-week arrow,
+/// which is the same icon in a button (ADR-0031).
+Finder phaseNoteChevron() => find.byElementPredicate((element) {
+  final widget = element.widget;
+  return widget is Icon &&
+      widget.icon == Icons.chevron_right &&
+      element.findAncestorWidgetOfExactType<IconButton>() == null;
+});
+
 void main() {
   late AppDatabase db;
 
@@ -255,9 +264,9 @@ void main() {
         reason: 'the explanation is printed rather than offered',
       );
 
-      await tester.ensureVisible(find.byIcon(Icons.chevron_right).first);
+      await tester.ensureVisible(phaseNoteChevron());
       await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.chevron_right).first);
+      await tester.tap(phaseNoteChevron());
       await tester.pumpAndSettle();
       expect(find.text(l10n.calendarPhasePeriodExplained), findsOneWidget);
 
@@ -270,7 +279,7 @@ void main() {
       // Nothing logged means no phase, and a row offering to explain one that
       // was never named would be a dead end.
       await pump(tester);
-      expect(find.byIcon(Icons.chevron_right), findsNothing);
+      expect(phaseNoteChevron(), findsNothing);
     });
   });
 

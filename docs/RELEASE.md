@@ -207,6 +207,12 @@ Checklist, in the order the failures actually happen:
       the first half: it is the framework's own shortening of every animation,
       answered by `AppBinding` (ADR-0029), and a widget test runs on a
       different binding
+- [ ] Settings, Report a problem: the review screen names the phone's Android
+      version, and "Open email app" opens an email app with the address, the
+      subject and the message filled in as they were shown, line breaks
+      included (ADR-0032). No test can see what an email app does with it
+- [ ] Emails older than 12 months in the project's inbox are deleted, as
+      `PRIVACY_POLICY.md` says they are
 - [ ] Keystore backups still exist and still open
 - [ ] **The re-export warning is in the notes, if this release needs it** —
       most releases do not, and claiming it when it is untrue sends people

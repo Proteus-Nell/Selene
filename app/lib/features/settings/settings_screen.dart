@@ -40,6 +40,7 @@ import 'package:period_tracker/features/appearance/appearance_screen.dart';
 import 'package:period_tracker/features/common/chip_motion.dart';
 import 'package:period_tracker/features/common/snack.dart';
 import 'package:period_tracker/features/conditions/conditions_screen.dart';
+import 'package:period_tracker/features/report/report_problem_screen.dart';
 import 'package:period_tracker/features/settings/backup_dialogs.dart';
 import 'package:period_tracker/features/settings/delete_everything_dialog.dart';
 import 'package:period_tracker/features/settings/log_viewer.dart';
@@ -473,6 +474,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
             const Divider(),
             _SectionHeading(l10n.settingsAboutSection),
+            ListTile(
+              leading: const Icon(Icons.flag_outlined),
+              title: Text(l10n.reportTitle),
+              subtitle: Text(l10n.reportSubtitle),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ReportProblemScreen(),
+                ),
+              ),
+            ),
             ListTile(
               title: Text(l10n.settingsVersion(appVersionName)),
               subtitle: Text(

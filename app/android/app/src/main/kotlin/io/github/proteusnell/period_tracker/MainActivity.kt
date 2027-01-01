@@ -1,5 +1,6 @@
 package io.github.proteusnell.period_tracker
 
+import android.os.Build
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -23,12 +24,16 @@ import java.util.TimeZone
  */
 class MainActivity : FlutterFragmentActivity() {
     /**
-     * Answers one question from Dart: which time zone the phone is set to.
+     * Answers two questions from Dart: which time zone the phone is set to,
+     * and which version of Android it runs.
      *
      * A medicine reminder repeats every day at the same time on the clock in
      * the zone it was scheduled in, so it needs the phone's own zone by name
      * to stay at its time when the clocks change (ADR-0025). Dart can read the
      * zone's offset but not its name, and no plugin the app already has asks.
+     *
+     * A problem report names the Android version (ADR-0032). Dart can read the
+     * build's own name but not the number people know it by.
      */
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -38,6 +43,15 @@ class MainActivity : FlutterFragmentActivity() {
         ).setMethodCallHandler { call, result ->
             when (call.method) {
                 "name" -> result.success(TimeZone.getDefault().id)
+                else -> result.notImplemented()
+            }
+        }
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "io.github.proteusnell.period_tracker/device",
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "androidVersion" -> result.success(Build.VERSION.RELEASE)
                 else -> result.notImplemented()
             }
         }

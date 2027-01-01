@@ -1,11 +1,11 @@
 # Privacy Policy
 
-**Last updated:** 28 October 2026\
+**Last updated:** 1 January 2027\
 **Effective as of:** 27 October 2026
 
 Selene ("**Selene**", "**we**", "**us**" or "**our**") is a menstrual cycle tracker for Android, developed as an open-source project by [Proteus-Nell](https://github.com/Proteus-Nell). This Privacy Policy describes how Selene handles personal information when you use the Selene app or visit [this repository](https://github.com/Proteus-Nell/Selene) (together, the "**Service**").
 
-**The short version: we do not collect any personal information.** The app has no internet permission, no account, no analytics, no advertising and no crash reporting. Everything you record stays on your phone, under your control, and none of it reaches us.
+**The short version: the app does not collect any personal information.** It has no internet permission, no account, no analytics, no advertising and no crash reporting. Everything you record stays on your phone, under your control, and none of it reaches us. We receive personal information only if you choose to email us, for example with a problem report.
 
 This policy keeps the sections of a standard privacy policy, so that you can check each kind of collection such a policy usually describes and see what Selene does instead.
 
@@ -43,6 +43,13 @@ We do not collect the information you record in the app. It is stored in a datab
 - **Fertility signs**, only if you choose to record them: your basal body temperature, cervical mucus, and progesterone test results. They are kept as a record and never used to predict anything.
 - **Preferences**, such as your reminder, appearance and app lock settings.
 
+We receive personal information from you only if you email us. **Report a problem**, in Settings, prepares an email to us from what you write and adds the versions of the app and of Android. It shows you the complete text, then opens your own email app, and nothing is sent until you send it there. If you send it, or write to us in any other way, we receive:
+
+- **your email address**, and the name your email account shows with it;
+- **the contents of your message**.
+
+The report contains nothing you recorded in the app unless you type it in, and we ask you not to.
+
 ### Third-party sources
 
 We do not receive personal information about you from anyone else.
@@ -61,7 +68,7 @@ Selene uses no cookies, tracking pixels, advertising or analytics tools, or chat
 
 ## How we use your personal information
 
-We do not use your personal information, because we never receive it.
+If you email us, we use your email address and message only to investigate the problem you describe, to fix it, and to reply to you. We have no other personal information to use.
 
 On your phone, the app uses what you record to:
 
@@ -70,11 +77,11 @@ On your phone, the app uses what you record to:
 - show the reminders you turn on, as notifications created by the phone itself;
 - compare the medicines you record, using the labelling built into the app.
 
-None of this involves us. We do not use your information for marketing, advertising, analytics, research or training artificial intelligence models, and we do not create aggregated or de-identified data from it.
+None of what happens on your phone involves us. We do not use your information for marketing, advertising, analytics, research or training artificial intelligence models, and we do not create aggregated or de-identified data from it.
 
 ## Retention
 
-We retain no personal information, because we hold none.
+We keep an email you send us until the problem it describes is resolved, and for no longer than 12 months after we receive it. We delete it sooner if you ask. We hold no other personal information.
 
 On your phone, what you record stays until you delete it:
 
@@ -86,23 +93,25 @@ A file you export, a backup or a summary, stays wherever you saved it until you 
 
 ## How we share your personal information
 
-We do not sell, share or disclose your personal information, because we never have it. Information leaves your phone only when you choose to send it:
+We do not sell or share your personal information. An email you send us is stored by our email provider, Google, under [Google's Privacy Policy](https://policies.google.com/privacy), and we disclose it to no one else. Information leaves your phone only when you choose to send it:
 
 - **Exports.** You can export a backup file, saved wherever you choose. It is a readable file unless you protect it with a passphrase when you export it, and then it opens only with that passphrase. Once it is saved, it is under your control and the control of wherever you keep or send it.
 - **A summary for a doctor.** You can save a summary of a span you choose, as a PDF or as spreadsheet files, wherever you choose. It holds your period dates, cycle lengths, symptoms, measurements, conditions and medicines, and never intercourse. It is a readable file, and once it is saved it is under your control, as an export is.
 - **Searching online.** Some screens offer to search the web for you: "Look it up online" for two medicines, for example. Before anything happens, the app tells you exactly which words will be searched. If you confirm, it opens your web browser at a [DuckDuckGo](https://duckduckgo.com/privacy) search. That request is made by your browser, not by the app, and is covered by the privacy policies of your browser and of DuckDuckGo. Your browser may keep the search in its history.
+- **Problem reports.** You can send us a report by email, as described above. It is sent by your email app, not by the app, and is covered by the privacy policy of your email provider as well as this one.
 
 ## Your choices
 
-All of these are available in the app itself, because your information is there and nowhere else.
+Except where noted, all of these are available in the app itself, because what you record is there and nowhere else.
 
 - **Access or update your information.** Everything you record can be seen and changed in the app.
 - **Export your information.** You can export everything you recorded as a readable file, from Settings, and protect it with a passphrase if you choose.
 - **Delete your information.** You can delete single entries, delete everything from Settings, or uninstall the app.
-- **Notifications.** Reminders are optional: before a period is due, if one is late, and for the medicines you set times on. The app asks for permission to send notifications after you have logged a cycle, or when you set a medicine reminder. Detail on the lock screen is off by default, and without it a medicine reminder does not name the medicine.
+- **Notifications.** Reminders are optional: before a period is due, if one is late, and for the medicines you set times on. The app asks for permission to send notifications after you have logged a cycle, when you set a medicine reminder, or when you turn on a notification setting. Detail on the lock screen is off by default, and without it a medicine reminder does not name the medicine.
 - **Reminders on time.** Android delivers a scheduled reminder when it next gets round to it unless you allow it to be exact, which you do on Android's own settings screen. The app asks when you set a medicine reminder, and Settings offers it afterwards; you can take it back there at any time. Refusing it changes nothing except that a reminder can arrive after the time you set, which the app tells you.
 - **App lock.** You can make the app ask for your fingerprint, face, PIN or pattern before showing anything. The lock hides the screen. The encryption described under Security is separate, and is on whether the lock is on or off.
 - **Optional information.** You decide what to record. Intimate activity, fertility signs, conditions and medicines can all be left out entirely.
+- **Problem reports.** Reporting a problem is optional. We see the address you send from, so use an alias address if you want to keep yours private. To see, correct or delete an email you sent us, write to us at the address under [How to contact us](#how-to-contact-us).
 - **Do Not Track and Global Privacy Control.** Selene does not track you, so there is nothing for these signals to switch off.
 
 ## Other sites and services
@@ -119,15 +128,17 @@ The app can open web searches in your browser, as described above, and this repo
 - Android's cloud backup and device-to-device transfer are switched off for the app, so your records are never copied to a Google account or to a new phone.
 - An exported backup is a readable file wherever you save it, unless you protect it with a passphrase when you export it. A protected backup opens only with that passphrase, and nobody can recover a forgotten one.
 
+- An email is not protected by any of this once it leaves your phone. Email providers can usually read the messages they carry, which is why we ask you not to put anything you have recorded into a problem report.
+
 [`docs/PRIVACY.md`](docs/PRIVACY.md) describes these protections and their limits in more detail.
 
 ## International data transfer
 
-We do not transfer personal information anywhere, because we never receive it. What you record stays on your phone, wherever you are.
+What you record stays on your phone, wherever you are. An email you send us is stored by Google, which may process it in other countries, including the United States.
 
 ## Children
 
-We do not collect personal information from anyone, including children. Because nothing reaches us, there is nothing for us to delete. A parent or guardian can delete everything from within the app.
+The app does not collect personal information from anyone, including children, and we do not knowingly receive email from children. A parent or guardian can delete everything from within the app, and can ask us to delete an email a child has sent us.
 
 ## Changes to this Privacy Policy
 
@@ -135,27 +146,27 @@ We may change this Privacy Policy, for example when the app gains a feature. Whe
 
 ## How to contact us
 
-If you have questions about this Privacy Policy or about Selene's privacy, open an issue at <https://github.com/Proteus-Nell/Selene/issues>. Issues are public, so please do not include anything you have recorded in the app.
+If you have questions about this Privacy Policy or about Selene's privacy, email <proj.selene@gmail.com>, or open an issue at <https://github.com/Proteus-Nell/Selene/issues>. Issues are public. In either, please do not include anything you have recorded in the app.
 
 ## State privacy rights notice
 
 This section applies to residents of U.S. states whose privacy laws give their residents the rights described below (the "**State Privacy Laws**"). "**Personal Information**" and "**Sensitive Personal Information**" have the meanings those laws give them.
 
-**We do not collect Personal Information.** In particular:
+**The only Personal Information we collect is what you email to us.** In particular:
 
 - We do not sell Personal Information or share it for targeted advertising.
 - We do not process Personal Information for targeted advertising, profiling, or automated decisions with legal or similarly significant effects.
 - **Sensitive Personal Information.** The app lets you record information about your health and sex life. That information stays on your phone. We do not collect or process it, and we do not use it to infer characteristics about you.
-- **Consumer health data.** We do not collect, share or sell consumer health data as defined by Washington's My Health My Data Act and similar state laws.
-- **Consumers under 16.** We do not collect, sell or share the Personal Information of anyone, including consumers under 16.
+- **Consumer health data.** The app does not send us consumer health data as defined by Washington's My Health My Data Act and similar state laws, and we do not share or sell any. We ask you not to put it in an email to us.
+- **Consumers under 16.** We do not sell or share the Personal Information of anyone, including consumers under 16.
 
-**Your privacy rights.** The State Privacy Laws may give you the right to know what Personal Information we hold, and to access, correct and delete it. You may also have the right to opt out of its sale, of targeted advertising and of profiling, and to appeal a decision about your request. We hold no Personal Information about you, so a request to us will be answered with that. You can see, correct, export and delete everything you recorded directly in the app, as described in [Your choices](#your-choices). You will not be discriminated against for exercising any of these rights.
+**Your privacy rights.** The State Privacy Laws may give you the right to know what Personal Information we hold, and to access, correct and delete it. You may also have the right to opt out of its sale, of targeted advertising and of profiling, and to appeal a decision about your request. Unless you have emailed us, we hold no Personal Information about you, and a request to us will be answered with that. If you have, write to us from the same address and we will act on your request. You can see, correct, export and delete everything you recorded directly in the app, as described in [Your choices](#your-choices). You will not be discriminated against for exercising any of these rights.
 
-**Information practices.** The following describes our practices now and during the past 12 months:
+**Information practices.** The following describes our practices now. We received no Personal Information through the app before problem reports were added in January 2027:
 
 | Personal Information ("PI") we collect | CCPA statutory category | Purposes | Categories of third parties to whom we "disclose" PI for a business purpose | Categories of third parties to whom we "sell" or "share" PI |
 | --- | --- | --- | --- | --- |
-| None | None | None | None | None |
+| Your email address, the name shown with it, and the contents of your message, if you email us | Identifiers | Investigating and fixing the problem, and replying to you | Our email provider, Google | None |
 
 **California's Shine the Light law.** We do not disclose personal information to third parties for their direct marketing purposes.
 
@@ -165,19 +176,19 @@ This section applies to residents of U.S. states whose privacy laws give their r
 
 **Where this notice applies.** This section applies only to individuals in the United Kingdom and the European Economic Area ("Europe", as defined at the top of this Privacy Policy). References to "personal information" in this Privacy Policy include "personal data" as defined in the EU General Data Protection Regulation and the UK GDPR (together, the "**GDPR**").
 
-**Controller.** Selene stores what you record on your own phone and never sends it to us, so we do not process your personal data and are not its controller. The data on your phone is under your control.
+**Controller.** Selene stores what you record on your own phone and never sends it to us, so we do not process that data and are not its controller. It is under your control. We are the controller of the personal data in an email you send us.
 
-**Representatives and Data Protection Officer.** We have not appointed a representative in the EU or the UK, or a Data Protection Officer, because we do not process the personal data of people in Europe.
+**Representatives and Data Protection Officer.** We have not appointed a representative in the EU or the UK, or a Data Protection Officer, because the only personal data we process is in the occasional emails that people choose to send us.
 
-**Legal bases for processing.** The GDPR requires a legal basis for each use of personal data. We do not use your personal data, so no legal basis applies:
+**Legal bases for processing.** The GDPR requires a legal basis for each use of personal data:
 
 | Purpose | Categories of personal information involved | Legal basis |
 | --- | --- | --- |
-| None. We do not process personal data. | None | Not applicable |
+| Investigating and fixing a problem you report, and replying to you | Your email address, the name shown with it, and the contents of your message | Our legitimate interests in fixing the app and answering you |
 
-**Health and sex life data.** The GDPR treats data about your health and sex life as special category data. The app records such data only on your phone, and we never receive it.
+**Health and sex life data.** The GDPR treats data about your health and sex life as special category data. The app records such data only on your phone and does not send it to us. We ask you not to include it in an email. If you do, we use it only with your explicit consent, which you give by sending it and can withdraw at any time by asking us to delete the email.
 
-**Retention.** We retain no personal data. See [Retention](#retention) for how long what you record stays on your phone.
+**Retention.** See [Retention](#retention) for how long we keep an email you send us, and for how long what you record stays on your phone.
 
 **No automated decision-making or profiling.** We do not engage in automated decision-making or profiling with legal or similarly significant effects. The app's predictions are computed on your phone, from your own records, and never reach us.
 
@@ -191,14 +202,14 @@ This section applies to residents of U.S. states whose privacy laws give their r
 6. **Object.** Object to processing based on legitimate interests or for direct marketing.
 7. **Withdraw consent.** Withdraw consent you gave, at any time.
 
-We hold no personal data about you, so you exercise these rights directly in the app. You can see and correct everything you recorded, export it as a machine-readable file, and delete some or all of it (see [Your choices](#your-choices)). A request to us will be answered that we hold no personal data about you.
+For what you record, you exercise these rights directly in the app. You can see and correct all of it, export it as a machine-readable file, and delete some or all of it (see [Your choices](#your-choices)). For an email you sent us, write to us from the same address. If you have never emailed us, we will answer that we hold no personal data about you.
 
 **Your right to lodge a complaint with your supervisory authority.** If you are not satisfied with our response to a request, or with how we handle personal data, you can complain to the data protection regulator where you usually live.
 
 - **European Economic Area:** the contact details for your regulator are listed by the European Data Protection Board at <https://www.edpb.europa.eu/about-edpb/about-edpb/members_en>.
 - **United Kingdom:** the Information Commissioner's Office, Wycliffe House, Water Lane, Wilmslow, Cheshire SK9 5AF. Telephone +44 303 123 1113. Website <https://ico.org.uk>.
 
-**Data processing outside Europe.** We do not receive your personal data, so we do not transfer it outside Europe.
+**Data processing outside Europe.** An email you send us is stored by Google, which may process it outside Europe. What you record stays on your phone.
 
 ---
 

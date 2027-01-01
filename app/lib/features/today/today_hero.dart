@@ -11,6 +11,7 @@
 ///     - _typicalBleedDays: How long the user's periods usually run.
 ///     - _Greeting: The time of day, and today's date.
 ///     - _WeekStrip: The seven days around today.
+///     - _WeekArrow: The button that turns the week, one at each end.
 ///     - _WeekDay: One of those days.
 ///     - _Ring: The ring, and the two lines inside it.
 ///     - _Countdown: Those two lines.
@@ -19,6 +20,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
@@ -288,8 +290,9 @@ class _Greeting extends ConsumerWidget {
 
 /// A week of dates, with marks under the days that have something logged.
 ///
-/// It opens on the week today is in, steps a week per swipe, and opens a day
-/// when one is tapped (ADR-0027). What it earns its place with is the marks: a
+/// It opens on the week today is in, steps a week per swipe or per tap on the
+/// arrow at either end (ADR-0031), and opens a day when one is tapped
+/// (ADR-0027). What it earns its place with is the marks: a
 /// glance says whether a week has been logged, which is the question the
 /// screen is otherwise silent about. A dot is a bleeding day, and the
 /// calendar's open heart is a day intercourse was recorded on (ADR-0028).
@@ -386,6 +389,18 @@ class _WeekStripState extends State<_WeekStrip> {
 
   /// How much of the finger's first movement the row takes up.
   static const double _pullGain = 0.55;
+
+  /// The smallest control that is comfortable to press, in logical pixels.
+  static const double _tapTarget = 48;
+
+  /// How wide an arrow is where nine full tap targets do not fit.
+  ///
+  /// A phone is about 330 logical pixels wide inside the screen's padding, and
+  /// seven dates and two arrows at 48 need 432. What is given up is the
+  /// arrows' width, not their height, because every pixel they take comes out
+  /// of the dates: at this width a date keeps more than the 30 its circle
+  /// needs, on the narrowest phone the app supports.
+  static const double _narrowArrow = 32;
 
   /// Return how far the row sits from rest for a drag of [pull].
   ///
@@ -534,97 +549,123 @@ class _WeekStripState extends State<_WeekStrip> {
           );
     final grow = Motion.monthSlide(context);
 
-    return Column(
-      children: <Widget>[
-        // A drag is a gesture, and a gesture is not an action: assistive
-        // technology cannot perform one, so without these the week could not
-        // be changed with a screen reader at all, and "Back to today" is no
-        // way out because it only appears once the strip has already moved.
-        // A `PageView` would have published its own scroll actions; this has
-        // to publish them itself.
-        Semantics(
-          container: true,
-          // Value, not label: increase and decrease move between values, and
-          // the framework asserts that an action which changes a value comes
-          // with the value it changes and the one it changes to.
-          value: l10n.logWeekOf(start.dayAndMonth(context)),
-          increasedValue: l10n.logWeekOf(
-            start.addDays(7).dayAndMonth(context),
-          ),
-          decreasedValue: l10n.logWeekOf(
-            start.addDays(-7).dayAndMonth(context),
-          ),
-          onIncrease: () => _stepWeek(1),
-          onDecrease: () => _stepWeek(-1),
-          child: GestureDetector(
-            // Horizontal only, so the screen's vertical scroll is untouched: a
-            // vertical drag never reaches this recogniser.
-            onHorizontalDragUpdate: (details) => setState(() {
-              _dragging = true;
-              _pull += details.delta.dx;
-            }),
-            onHorizontalDragEnd: (details) =>
-                _release(details.velocity.pixelsPerSecond.dx),
-            child: AnimatedSwitcher(
-              duration: Motion.monthSlide(context),
-              switchInCurve: Motion.curve,
-              switchOutCurve: Motion.curve,
-              transitionBuilder: (child, animation) {
-                final entering =
-                    (child.key as ValueKey<int>?)?.value == _offset;
-                // As the calendar's months do: the week arriving comes from the
-                // side it was pushed from and the one leaving goes the other
-                // way, so the pair reads as one movement.
-                final from = entering ? _direction : -_direction;
-                return SlideTransition(
-                  position: Tween<Offset>(
-                    begin: Offset(from.toDouble(), 0),
-                    end: Offset.zero,
-                  ).animate(animation),
-                  child: FadeTransition(
-                    opacity: animation,
-                    // The week on its way out keeps its cells until the
-                    // transition ends, and a fade does not stop them being hit:
-                    // without this there are fourteen tappable dates in seven
-                    // columns for 180ms, and a tap can open a day a week away
-                    // from the one under the finger.
-                    child: IgnorePointer(ignoring: !entering, child: child),
-                  ),
-                );
-              },
-              // The key is on the week's outermost widget, which is what the
-              // switcher compares, and the offset rides inside it so the week
-              // leaving keeps the place it was dragged to.
-              child: TweenAnimationBuilder<double>(
-                key: ValueKey<int>(_offset),
-                tween: Tween<double>(end: travel),
-                // Placed, not eased, while the finger is down; eased only on
-                // the way back to rest from a drag that was not a swipe.
-                duration: _dragging ? Duration.zero : Motion.quick(context),
-                curve: Motion.curve,
-                builder: (context, dx, week) =>
-                    Transform.translate(offset: Offset(dx, 0), child: week),
-                child: Row(
-                  children: <Widget>[
-                    for (var i = 0; i < 7; i++)
-                      Expanded(
-                        child: _WeekDay(
-                          date: start.addDays(i),
-                          isToday: start.addDays(i) == widget.today,
-                          bleeding: bleeding.contains(start.addDays(i)),
-                          hasIntercourse: intercourse.contains(
-                            start.addDays(i),
-                          ),
-                          accent: phases.menstrual,
-                          theme: theme,
-                          onTap: () => showDaySheet(context, start.addDays(i)),
-                        ),
-                      ),
-                  ],
-                ),
+    // A drag is a gesture, and a gesture is not an action: assistive
+    // technology cannot perform one, so without these the week could not
+    // be changed with a screen reader at all, and "Back to today" is no
+    // way out because it only appears once the strip has already moved.
+    // A `PageView` would have published its own scroll actions; this has
+    // to publish them itself.
+    final Widget dates = Semantics(
+      container: true,
+      // Value, not label: increase and decrease move between values, and
+      // the framework asserts that an action which changes a value comes
+      // with the value it changes and the one it changes to.
+      value: l10n.logWeekOf(start.dayAndMonth(context)),
+      increasedValue: l10n.logWeekOf(
+        start.addDays(7).dayAndMonth(context),
+      ),
+      decreasedValue: l10n.logWeekOf(
+        start.addDays(-7).dayAndMonth(context),
+      ),
+      onIncrease: () => _stepWeek(1),
+      onDecrease: () => _stepWeek(-1),
+      child: GestureDetector(
+        // Horizontal only, so the screen's vertical scroll is untouched: a
+        // vertical drag never reaches this recogniser.
+        onHorizontalDragUpdate: (details) => setState(() {
+          _dragging = true;
+          _pull += details.delta.dx;
+        }),
+        onHorizontalDragEnd: (details) =>
+            _release(details.velocity.pixelsPerSecond.dx),
+        child: AnimatedSwitcher(
+          duration: Motion.monthSlide(context),
+          switchInCurve: Motion.curve,
+          switchOutCurve: Motion.curve,
+          transitionBuilder: (child, animation) {
+            final entering = (child.key as ValueKey<int>?)?.value == _offset;
+            // As the calendar's months do: the week arriving comes from the
+            // side it was pushed from and the one leaving goes the other
+            // way, so the pair reads as one movement.
+            final from = entering ? _direction : -_direction;
+            return SlideTransition(
+              position: Tween<Offset>(
+                begin: Offset(from.toDouble(), 0),
+                end: Offset.zero,
+              ).animate(animation),
+              child: FadeTransition(
+                opacity: animation,
+                // The week on its way out keeps its cells until the
+                // transition ends, and a fade does not stop them being hit:
+                // without this there are fourteen tappable dates in seven
+                // columns for 180ms, and a tap can open a day a week away
+                // from the one under the finger.
+                child: IgnorePointer(ignoring: !entering, child: child),
               ),
+            );
+          },
+          // The key is on the week's outermost widget, which is what the
+          // switcher compares, and the offset rides inside it so the week
+          // leaving keeps the place it was dragged to.
+          child: TweenAnimationBuilder<double>(
+            key: ValueKey<int>(_offset),
+            tween: Tween<double>(end: travel),
+            // Placed, not eased, while the finger is down; eased only on
+            // the way back to rest from a drag that was not a swipe.
+            duration: _dragging ? Duration.zero : Motion.quick(context),
+            curve: Motion.curve,
+            builder: (context, dx, week) =>
+                Transform.translate(offset: Offset(dx, 0), child: week),
+            child: Row(
+              children: <Widget>[
+                for (var i = 0; i < 7; i++)
+                  Expanded(
+                    child: _WeekDay(
+                      date: start.addDays(i),
+                      isToday: start.addDays(i) == widget.today,
+                      bleeding: bleeding.contains(start.addDays(i)),
+                      hasIntercourse: intercourse.contains(
+                        start.addDays(i),
+                      ),
+                      accent: phases.menstrual,
+                      theme: theme,
+                      onTap: () => showDaySheet(context, start.addDays(i)),
+                    ),
+                  ),
+              ],
             ),
           ),
+        ),
+      ),
+    );
+
+    return Column(
+      children: <Widget>[
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final arrowWidth = constraints.maxWidth >= 9 * _tapTarget
+                ? _tapTarget
+                : _narrowArrow;
+            return Row(
+              children: <Widget>[
+                _WeekArrow(
+                  icon: Icons.chevron_left,
+                  label: l10n.logWeekPrevious,
+                  width: arrowWidth,
+                  onPressed: () => _stepWeek(-1),
+                ),
+                // Clipped, because the week slides its whole width and would
+                // otherwise cross the arrows on its way in and out.
+                Expanded(child: ClipRect(child: dates)),
+                _WeekArrow(
+                  icon: Icons.chevron_right,
+                  label: l10n.logWeekNext,
+                  width: arrowWidth,
+                  onPressed: () => _stepWeek(1),
+                ),
+              ],
+            );
+          },
         ),
         // No AnimatedSize at all with animations off, rather than one given a
         // zero duration. Its render object restarts its controller during
@@ -639,6 +680,62 @@ class _WeekStripState extends State<_WeekStrip> {
       ],
     );
   }
+}
+
+/// The button at one end of the week strip, which turns the week.
+///
+/// A swipe already does the same, and nothing on the screen said so. The
+/// arrows are the calendar's own, in the same places, so the row reads as
+/// something that moves before anyone has tried to move it (ADR-0031).
+///
+/// Attributes:
+///     icon (IconData): Which way it points.
+///     label (String): What it does, for the tooltip and a screen reader.
+///     width (double): How wide it is, set by the room the row has.
+///     onPressed (VoidCallback): Turns the week.
+class _WeekArrow extends StatelessWidget {
+  /// Creates an arrow.
+  ///
+  /// Args:
+  ///     icon (IconData): Which way it points.
+  ///     label (String): What it does, for the tooltip and a screen reader.
+  ///     width (double): How wide it is. The height is always a full tap
+  ///         target.
+  ///     onPressed (VoidCallback): Turns the week.
+  const _WeekArrow({
+    required this.icon,
+    required this.label,
+    required this.width,
+    required this.onPressed,
+  });
+
+  /// Which way it points.
+  final IconData icon;
+
+  /// What it does, for the tooltip and a screen reader.
+  final String label;
+
+  /// How wide it is, in logical pixels.
+  final double width;
+
+  /// Turns the week.
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    onPressed: onPressed,
+    icon: Icon(icon),
+    tooltip: label,
+    color: Theme.of(context).colorScheme.onSurfaceVariant,
+    style: IconButton.styleFrom(
+      minimumSize: Size(width, _WeekStripState._tapTarget),
+      maximumSize: Size(width, _WeekStripState._tapTarget),
+      padding: EdgeInsets.zero,
+      // Without this the button pads itself back out to 48 wide, and takes
+      // the difference from the dates.
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    ),
+  );
 }
 
 /// One day of the week strip: an initial, a number, and the marks under it.
@@ -697,6 +794,9 @@ class _WeekDay extends StatelessWidget {
   /// Opens this day.
   final VoidCallback onTap;
 
+  /// How wide the circle round the number is at the default text size.
+  static const double _circle = 30;
+
   @override
   Widget build(BuildContext context) {
     final scheme = theme.colorScheme;
@@ -734,19 +834,38 @@ class _WeekDay extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 5),
-            Container(
-              width: 30,
-              height: 30,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: isToday ? scheme.primary : Colors.transparent,
-                shape: BoxShape.circle,
+            // The circle grows with the text, up to the width of the cell,
+            // and past that the number shrinks to fit it. At a fixed 30 a
+            // two-digit date wrapped at 200% and lost its second digit, so
+            // the 28th read "2".
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: math.max(
+                  _circle,
+                  MediaQuery.textScalerOf(context).scale(_circle),
+                ),
               ),
-              child: Text(
-                date.dayNumber(context),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: isToday ? scheme.onPrimary : scheme.onSurface,
-                  fontWeight: isToday ? FontWeight.w700 : FontWeight.w500,
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: isToday ? scheme.primary : Colors.transparent,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Center(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        date.dayNumber(context),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: isToday ? scheme.onPrimary : scheme.onSurface,
+                          fontWeight: isToday
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),

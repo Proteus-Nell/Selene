@@ -1,5 +1,6 @@
 // The Today tab's date row: swiping it, and opening a day from it (ADR-0027),
-// and what it does under a finger and marks under a date (ADR-0028).
+// what it does under a finger and marks under a date (ADR-0028), and the
+// arrows that turn it (ADR-0031).
 //
 // The row used to be a read-only Row of seven cells. It now steps a week per
 // swipe in either direction without limit, and each cell opens that day. What
@@ -17,6 +18,7 @@
 // half an hour in a line.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:period_tracker/core/date_utils.dart';
 import 'package:period_tracker/data/db/daos/settings_dao.dart';
@@ -283,6 +285,92 @@ void main() {
     });
   });
 
+  group('the arrows at the ends of the row', () {
+    // ADR-0031. A swipe already turned the week, and nothing on the screen
+    // said so.
+
+    /// The arrow that says [label].
+    Finder arrow(String label) => find.byTooltip(label);
+
+    testWidgets('sit left of Sunday and right of Saturday', (tester) async {
+      await pump(tester);
+      final l10n = l10nOf(tester);
+      final previous = tester.getRect(arrow(l10n.logWeekPrevious));
+      final next = tester.getRect(arrow(l10n.logWeekNext));
+      final first = tester.getRect(cellFor(tester, sunday));
+      final last = tester.getRect(cellFor(tester, sunday.addDays(6)));
+
+      expect(previous.right, lessThanOrEqualTo(first.left));
+      expect(next.left, greaterThanOrEqualTo(last.right));
+    });
+
+    testWidgets('turn the week, one each way', (tester) async {
+      await pump(tester);
+      final l10n = l10nOf(tester);
+
+      await tester.tap(arrow(l10n.logWeekPrevious));
+      await tester.pumpAndSettle();
+      expect(cellFor(tester, sunday.addDays(-7)), findsOneWidget);
+
+      await tester.tap(arrow(l10n.logWeekNext));
+      await tester.pumpAndSettle();
+      expect(cellFor(tester, sunday), findsOneWidget);
+
+      await tester.tap(arrow(l10n.logWeekNext));
+      await tester.pumpAndSettle();
+      expect(cellFor(tester, sunday.addDays(7)), findsOneWidget);
+    });
+
+    testWidgets('stay where they are while the week slides', (tester) async {
+      // Someone stepping back through weeks presses the same place again and
+      // again, as with the calendar's months.
+      await pump(tester);
+      final previous = arrow(l10nOf(tester).logWeekPrevious);
+      final rest = tester.getRect(previous);
+
+      await tester.tap(previous);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      expect(tester.getRect(previous), rest);
+
+      await tester.pumpAndSettle();
+      expect(tester.getRect(previous), rest);
+    });
+
+    for (final scale in const <String, double>{'100': 1, '200': 2}.entries) {
+      testWidgets('leave the dates room on a narrow phone at ${scale.key}%', (
+        tester,
+      ) async {
+        // The default test surface is 800 wide, where nine full tap targets
+        // fit with room to spare. This is the width where they do not.
+        tester.view.physicalSize = const Size(360, 780);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          harness(
+            const LogScreen(),
+            database: db,
+            textScaler: TextScaler.linear(scale.value),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // 30 is the circle round the number @ today_hero.dart.
+        for (var i = 0; i < 7; i++) {
+          expect(
+            tester.getSize(cellFor(tester, sunday.addDays(i))).width,
+            greaterThan(30),
+          );
+        }
+        final height = tester
+            .getSize(arrow(l10nOf(tester).logWeekPrevious))
+            .height;
+        expect(height, greaterThanOrEqualTo(48));
+      });
+    }
+  });
+
   group('the row under a finger', () {
     // ADR-0028. The week arriving is still the switcher's work. What is pinned
     // here is the part between the finger going down and lifting, which a
@@ -522,6 +610,53 @@ void main() {
 
       await tester.pumpAndSettle();
     });
+  });
+
+  group('a date at a large text scale', () {
+    // The circle was a fixed 30 pixels, and at 200% a two-digit date wrapped
+    // inside it: the second digit went to a line below and was cut off, so the
+    // 28th read "2". Nothing overflowed, so nothing failed, and the golden
+    // recorded it.
+    for (final width in const <double>[360, 800]) {
+      testWidgets('is shown whole on a screen ${width.round()} wide', (
+        tester,
+      ) async {
+        tester.view.physicalSize = Size(width, 780);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          harness(
+            const LogScreen(),
+            database: db,
+            textScaler: const TextScaler.linear(2),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final context = tester.element(find.byType(LogScreen));
+
+        for (var i = 0; i < 7; i++) {
+          final date = sunday.addDays(i);
+          final number = date.dayNumber(context);
+          final text = find.descendant(
+            of: cellFor(tester, date),
+            matching: find.text(number),
+          );
+          final paragraph = tester.renderObject<RenderParagraph>(text);
+          final lines = paragraph
+              .getBoxesForSelection(
+                TextSelection(baseOffset: 0, extentOffset: number.length),
+              )
+              .map((box) => box.top)
+              .toSet();
+          expect(lines, hasLength(1), reason: '$number is split over lines');
+
+          final cell = tester.getRect(cellFor(tester, date));
+          final drawn = tester.getRect(text);
+          expect(drawn.left, greaterThanOrEqualTo(cell.left));
+          expect(drawn.right, lessThanOrEqualTo(cell.right));
+        }
+      });
+    }
   });
 
   group('at a large text scale', () {

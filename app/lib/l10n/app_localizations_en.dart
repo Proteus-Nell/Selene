@@ -102,6 +102,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logWeekBackToToday => 'Back to today';
 
   @override
+  String get logWeekPrevious => 'Previous week';
+
+  @override
+  String get logWeekNext => 'Next week';
+
+  @override
   String logWeekOf(String date) {
     return 'Week of $date';
   }
@@ -2457,57 +2463,134 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get reportTitle => 'Report a problem';
+
+  @override
+  String get reportSubtitle =>
+      'Write a report and send it from your email app.';
+
+  @override
+  String get reportProblemLabel => 'What went wrong?';
+
+  @override
+  String get reportProblemMissing => 'Describe what went wrong.';
+
+  @override
+  String get reportContextLabel => 'What were you doing, and on which phone?';
+
+  @override
+  String get reportContextHelper => 'Optional';
+
+  @override
+  String get reportWarning =>
+      'Do not include anything you have recorded in the app.';
+
+  @override
+  String get reportReview => 'Review report';
+
+  @override
+  String get reportReviewTitle => 'Review report';
+
+  @override
+  String get reportReviewIntro =>
+      'This is the complete report. Nothing is sent until you press Send in your email app.';
+
+  @override
+  String get reportToLabel => 'To';
+
+  @override
+  String get reportSubjectLabel => 'Subject';
+
+  @override
+  String get reportMessageLabel => 'Message';
+
+  @override
+  String get reportAddressNote =>
+      'The project will see the email address you send from. To keep it private, send from an alias address.';
+
+  @override
+  String get reportOpenEmail => 'Open email app';
+
+  @override
+  String get reportCopy => 'Copy report';
+
+  @override
+  String get reportCopied => 'Report copied.';
+
+  @override
+  String get reportEmailFailed =>
+      'No email app could be opened. Copy the report and send it another way.';
+
+  @override
+  String get reportSubject => 'Selene problem report';
+
+  @override
+  String get reportBodyProblem => 'What went wrong:';
+
+  @override
+  String get reportBodyContext => 'Context:';
+
+  @override
+  String reportBodyApp(String version) {
+    return 'Selene $version';
+  }
+
+  @override
+  String reportBodyAndroid(String version) {
+    return 'Android $version';
+  }
+
+  @override
   String get privacyHeading => 'What this app does with your data';
 
   @override
-  String get privacyOnDeviceTitle => 'We do not collect your information';
+  String get privacyOnDeviceTitle => 'Personal information we collect';
 
   @override
   String get privacyOnDeviceBody =>
-      'The app has no internet permission, no account, no analytics, no advertising and no crash reporting, and a check on every release refuses to build one that asks for the internet. Everything you record stays on your phone, under your control, and none of it reaches us.';
+      'The app does not collect personal information. It has no internet permission, no account, no analytics, no advertising and no crash reporting. The information you record is stored on your phone, under your control, and is not transmitted to us or to any third party. Each release is checked automatically and cannot be built if it requests the internet permission. We receive personal information only if you email us, for example with a problem report: your email address and the contents of your message.';
 
   @override
-  String get privacySharingTitle => 'It leaves your phone only when you choose';
+  String get privacySharingTitle => 'How we share your personal information';
 
   @override
   String get privacySharingBody =>
-      'Two things send anything anywhere, and only when you ask. An export saves a backup, or a summary for a doctor, wherever you choose. A web search opens in your browser, after the app tells you exactly which words will be searched, and your browser may keep it in its history.';
+      'We do not sell or share personal information. Information leaves your phone only at your request, in one of three ways. You may export a backup, or a summary for a doctor, to a location you select. You may request a web search from certain screens: the app displays the exact search terms and asks for your confirmation before it opens your browser. The search is performed by your browser, is subject to the privacy policies of your browser and of the search provider, and may be retained in your browser history. You may also send a problem report: the app displays the complete report before it opens your email app, and adds only the versions of the app and of Android to what you write. The report is processed by your email provider and by ours, which is Google.';
 
   @override
-  String get privacyEncryptedTitle =>
-      'The database is encrypted, with a key the phone keeps';
+  String get privacyEncryptedTitle => 'Security';
 
   @override
   String get privacyEncryptedBody =>
-      'Everything you record is kept in the app\'s private storage, in a database file encrypted with a key held by Android\'s secure key store. The key never leaves the phone and is not in your exports, so a copy of the file on its own cannot be read. Scheduled reminders are the one exception: until they are due, Android keeps their wording, which can name the predicted dates or a medicine, outside the encrypted file. Encryption does not protect an unlocked phone. Anyone using it can open the app and read what you recorded unless the app lock is on, and someone with full control of the phone, through root access or a forensic tool, may be able to use the key the way the app does.';
+      'The information you record is stored in the app\'s private storage, in a database encrypted with a key held by Android\'s secure key store. The key does not leave the phone and is not in your exports, so a copy of the database file alone cannot be read. Scheduled reminders are an exception: until they are due, Android stores their wording, which may include predicted dates or the name of a medicine, outside the encrypted file. Encryption does not protect an unlocked phone. Any person using an unlocked phone can open the app and read your records unless the app lock is enabled. A person with full control of the phone, through root access or a forensic tool, may be able to use the key in the same way as the app.';
 
   @override
-  String get privacyBackupTitle => 'Nothing is copied off the phone';
+  String get privacyBackupTitle => 'Cloud backup and device transfer';
 
   @override
   String get privacyBackupBody =>
-      'Android\'s cloud backup and device-to-device transfer are switched off for the app, so your records are never copied to a Google account or to a new phone. If you lose the phone, they are gone unless you exported them.';
+      'Android\'s cloud backup and device-to-device transfer are disabled for the app. Your records are not copied to a Google account or to a new phone. If the phone is lost, records that have not been exported cannot be recovered.';
 
   @override
-  String get privacyDeletionTitle => 'Deleting really deletes';
+  String get privacyDeletionTitle => 'Retention and deletion';
 
   @override
   String get privacyDeletionBody =>
-      'You can delete a single day, condition or medicine at any time. Delete everything removes every record and reclaims the space, so the deleted entries are not left readable in the file. Uninstalling the app deletes everything it stored on the phone.';
+      'Your records remain on your phone until you delete them. You may delete an individual day, condition or medicine at any time. The Delete everything option removes all records and reclaims the storage space, so that deleted entries do not remain readable in the file. Uninstalling the app deletes all information it stored on the phone. Exported files are not affected and remain where you saved them until you delete them. A problem report you email to us is used only to investigate the problem and to reply, and is deleted once the problem is resolved and within 12 months at the latest.';
 
   @override
-  String get privacyLogsTitle => 'The activity log holds nothing you recorded';
+  String get privacyLogsTitle => 'Activity log';
 
   @override
   String get privacyLogsBody =>
-      'The app keeps a short log of what it did, such as \"a prediction was computed\" with a count of cycles. It stays on the phone, only in memory, so it is cleared when the app stops. You can read it and clear it in Settings.';
+      'The app maintains a short log of its own operations, for example \"a prediction was computed\" together with a count of cycles. The log does not contain the information you record. It is held in memory on the phone and is cleared when the app stops. You may view and clear it in Settings.';
 
   @override
-  String get privacyExportTitle => 'Exports are yours to look after';
+  String get privacyExportTitle => 'Exported files';
 
   @override
   String get privacyExportBody =>
-      'An exported backup is a readable file wherever you save it, unless you protect it with a passphrase when you export it. A protected backup opens only with that passphrase, and nobody can recover a forgotten one. Once a backup is saved, it is under your control and the control of wherever you keep or send it.';
+      'An exported backup is a readable file unless you protect it with a passphrase at the time of export. A protected backup can be opened only with that passphrase, and a forgotten passphrase cannot be recovered. A summary for a doctor is a readable file and does not include intercourse. Once saved, an exported file is under your control and that of any service or person with whom you store or share it.';
 
   @override
   String get bootstrapRecoveredTitle => 'Your data could not be read';

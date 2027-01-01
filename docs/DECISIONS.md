@@ -39,6 +39,8 @@ Lightweight ADRs for Period-Tracker. One decision per entry, newest at the botto
 | [0028](#adr-0028-the-date-row-follows-the-finger-and-marks-intercourse-as-the-calendar-does) | The date row follows the finger, and marks intercourse as the calendar does | Accepted | 2026-11-11 |
 | [0029](#adr-0029-selene-has-its-own-reduce-animations-switch-and-androids-is-not-read) | Selene has its own Reduce animations switch, and Android's is not read | Accepted | 2026-11-11 |
 | [0030](#adr-0030-a-notification-switch-goes-on-only-when-the-phone-lets-selene-post-notifications) | A notification switch goes on only when the phone lets Selene post notifications | Accepted | 2026-11-27 |
+| [0031](#adr-0031-the-date-row-has-an-arrow-at-each-end) | The date row has an arrow at each end | Accepted | 2027-01-01 |
+| [0032](#adr-0032-a-problem-report-is-an-email-the-user-sends-and-it-holds-no-log) | A problem report is an email the user sends, and it holds no log | Accepted | 2027-01-01 |
 
 ---
 
@@ -2149,6 +2151,125 @@ would say why.
 - `settings_test.dart` drives every switch against a gateway that refuses, and
   fails if any of them goes on. That Android's own dialog and settings screen
   open is a device check in `docs/RELEASE.md` section 3.
+
+---
+
+## ADR-0031: The date row has an arrow at each end
+
+**Status:** Accepted, 2027-01-01. Adds to [ADR-0027](#adr-0027-the-date-row-pages-by-the-week-and-a-past-day-opens-locked); none of its clauses is changed.
+**Deciders:** Project owner
+
+### Context
+
+The date row turns a week per swipe (ADR-0027) and follows the finger while it
+is dragged (ADR-0028). Nothing on the screen says that it moves until someone
+tries. The owner asked for a button at each end, to turn the week and to show
+that it can be turned.
+
+### Decision
+
+1. **A previous-week button sits left of Sunday and a next-week button right of
+   Saturday.** They are the calendar's month arrows, in the same places, so the
+   two screens are learned once. The swipe is unchanged.
+2. **The arrows do not move.** Only the dates slide, as only the calendar's grid
+   does, so that someone stepping through weeks presses the same place each
+   time. The dates are clipped at the arrows, because a week slides its whole
+   width and would otherwise cross them.
+3. **An arrow is 48 pixels wide where nine full tap targets fit, and 32 where
+   they do not**, which is every phone held upright. It is 48 tall in both
+   cases. What an arrow takes comes out of the dates: on a phone 360 wide, a
+   date goes from about 47 pixels wide to about 38. That is under the 48 that
+   Android recommends, as it already was, and above the 30 the circle needs.
+4. **The circle round a date grows with the text**, up to the width of its
+   column. It was a fixed 30, and at 200% a two-digit date wrapped inside it and
+   lost its second digit: the 28th read "2". That was there before the arrows,
+   and was found in the images retaken for them.
+
+### Runner-up and why rejected
+
+**Arrows above the row, beside a week label**, as the calendar has for months.
+It would leave the dates their full width, and cost the home screen a line of
+height for everyone on every visit. The owner asked for them at the ends.
+
+**Arrows that fade once the row has been swiped.** A hint that removes itself
+also removes the button, for the people who chose the button over the swipe.
+
+### Consequences
+
+- The dates are about nine pixels narrower on a phone. Their height, which is
+  over 60, is unchanged.
+- The accessibility gate runs on a surface 800 wide, where the arrows are a full
+  target. `week_strip_test.dart` covers the narrow case, at 360 wide and at 100%
+  and 200% text.
+- The three Today-screen goldens change, because the row is in them.
+
+---
+
+## ADR-0032: A problem report is an email the user sends, and it holds no log
+
+**Status:** Accepted, 2027-01-01. Adds a third way for something to leave the phone, beside exports and web searches. [ADR-0004](#adr-0004-unencrypted-local-sqlite-with-zero-network-permission)'s network clause is unchanged.
+**Deciders:** Project owner
+
+### Context
+
+The only way to report a problem was a GitHub issue: public, and behind an
+account. The owner asked for a way to do it from inside the app that keeps the
+reporter's privacy, and that the app sends once the user has confirmed.
+
+The app cannot send anything. It has no internet permission, and a check fails
+any release that asks for one. What it can do is what the web search already
+does: prepare something, show it, and open another app that can send it.
+
+### Decision
+
+1. **Report a problem is a row under About in Settings.** It opens a form with
+   one required question, what went wrong, and one optional one.
+2. **The review screen shows the whole email before the email app is opened**:
+   the address, the subject and the message. It is drawn from the same object
+   the email is made from, so what is read is what is sent.
+3. **The report goes by email to the project's own address,
+   proj.selene@gmail.com**, by opening the user's email app with everything
+   filled in. Nothing is sent until they send it there.
+4. **The app adds two things: its own version and Android's.** Everything else
+   is what the user typed. There is no option to attach the activity log. The
+   owner decided it can be asked for in a reply, where it is a conversation and
+   not a default.
+5. **The subject says "Selene problem report"** and nothing about cycles,
+   because a sent email can show in a notification.
+6. **Copy report is there for a phone with no email app**, and copies the
+   address with the text.
+7. **The report box is outlined and not filled.** A filled card is for
+   something that can be acted on (AND-39), and this is only to be read.
+8. **The privacy policy says what the project now receives**: an email address
+   and a message, used only to investigate and reply, kept until the problem is
+   resolved and for 12 months at most. Before this it could say that nothing
+   ever reached the project. That is still true of the app and no longer true
+   of the project, and the text says which is which.
+
+### Runner-up and why rejected
+
+**An anonymous web form**, through CryptPad. It asks for no address at all. It
+cannot be filled in from outside its own page, so the user would have to paste
+the report, and the project could not reply. The owner chose email only.
+
+**A form service that takes its answers in the link.** The report would stay in
+the browser's history and could sync to an account, which is what the web
+search's warning exists to say.
+
+**The app sending it.** It would need `INTERNET`, and with it the guarantee
+everything else here rests on.
+
+### Consequences
+
+- The project receives personal information for the first time, and someone has
+  to delete it on time. Nothing in the repository can check that.
+- The reporter's address is visible to the project. The review screen says so,
+  and that an alias address hides it.
+- The log viewer has no way to copy, and the log is cleared when the app stops.
+  A log asked for in a reply will usually have to be made again by repeating
+  the problem.
+- Whether an email app opens with everything filled in is a device check, in
+  `docs/RELEASE.md` section 3.
 
 ---
 
