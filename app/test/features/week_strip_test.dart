@@ -1,5 +1,6 @@
 // The Today tab's date row: swiping it, and opening a day from it (ADR-0027),
-// and what it does under a finger and marks under a date (ADR-0028).
+// what it does under a finger and marks under a date (ADR-0028), and the
+// arrows that turn it (ADR-0031).
 //
 // The row used to be a read-only Row of seven cells. It now steps a week per
 // swipe in either direction without limit, and each cell opens that day. What
@@ -281,6 +282,92 @@ void main() {
       );
       expect(find.text(l10n.logFlowMedium), findsNothing);
     });
+  });
+
+  group('the arrows at the ends of the row', () {
+    // ADR-0031. A swipe already turned the week, and nothing on the screen
+    // said so.
+
+    /// The arrow that says [label].
+    Finder arrow(String label) => find.byTooltip(label);
+
+    testWidgets('sit left of Sunday and right of Saturday', (tester) async {
+      await pump(tester);
+      final l10n = l10nOf(tester);
+      final previous = tester.getRect(arrow(l10n.logWeekPrevious));
+      final next = tester.getRect(arrow(l10n.logWeekNext));
+      final first = tester.getRect(cellFor(tester, sunday));
+      final last = tester.getRect(cellFor(tester, sunday.addDays(6)));
+
+      expect(previous.right, lessThanOrEqualTo(first.left));
+      expect(next.left, greaterThanOrEqualTo(last.right));
+    });
+
+    testWidgets('turn the week, one each way', (tester) async {
+      await pump(tester);
+      final l10n = l10nOf(tester);
+
+      await tester.tap(arrow(l10n.logWeekPrevious));
+      await tester.pumpAndSettle();
+      expect(cellFor(tester, sunday.addDays(-7)), findsOneWidget);
+
+      await tester.tap(arrow(l10n.logWeekNext));
+      await tester.pumpAndSettle();
+      expect(cellFor(tester, sunday), findsOneWidget);
+
+      await tester.tap(arrow(l10n.logWeekNext));
+      await tester.pumpAndSettle();
+      expect(cellFor(tester, sunday.addDays(7)), findsOneWidget);
+    });
+
+    testWidgets('stay where they are while the week slides', (tester) async {
+      // Someone stepping back through weeks presses the same place again and
+      // again, as with the calendar's months.
+      await pump(tester);
+      final previous = arrow(l10nOf(tester).logWeekPrevious);
+      final rest = tester.getRect(previous);
+
+      await tester.tap(previous);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 60));
+      expect(tester.getRect(previous), rest);
+
+      await tester.pumpAndSettle();
+      expect(tester.getRect(previous), rest);
+    });
+
+    for (final scale in const <String, double>{'100': 1, '200': 2}.entries) {
+      testWidgets('leave the dates room on a narrow phone at ${scale.key}%', (
+        tester,
+      ) async {
+        // The default test surface is 800 wide, where nine full tap targets
+        // fit with room to spare. This is the width where they do not.
+        tester.view.physicalSize = const Size(360, 780);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          harness(
+            const LogScreen(),
+            database: db,
+            textScaler: TextScaler.linear(scale.value),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+
+        // 30 is the circle round the number @ today_hero.dart.
+        for (var i = 0; i < 7; i++) {
+          expect(
+            tester.getSize(cellFor(tester, sunday.addDays(i))).width,
+            greaterThan(30),
+          );
+        }
+        final height = tester
+            .getSize(arrow(l10nOf(tester).logWeekPrevious))
+            .height;
+        expect(height, greaterThanOrEqualTo(48));
+      });
+    }
   });
 
   group('the row under a finger', () {

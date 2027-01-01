@@ -117,6 +117,18 @@ jobs:
         working-directory: app
         run: flutter test --coverage
 
+      # The goldens are generated on this platform and compared nowhere else,
+      # so when one changes on purpose the only place its new image exists is
+      # this runner. Kept, it can be looked at and committed from any machine.
+      - name: Keep the images of a golden that did not match
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: app/test/**/failures/*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Forbid DateTime.now() outside core/clock.dart
         run: bash tools/scripts/check_no_datetime_now.sh
 

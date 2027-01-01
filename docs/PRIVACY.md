@@ -5,8 +5,9 @@ sections below are shipped verbatim on the Settings screen, and
 `app/test/features/privacy_text_test.dart` fails if the two ever drift apart.
 Change the wording here and in `app/lib/l10n/app_en.arb` together.
 
-It is written to be read by the person using the app, not by a lawyer. In
-particular it says plainly what is *not* protected. Encryption
+That section is a summary of [`PRIVACY_POLICY.md`](../PRIVACY_POLICY.md). It
+uses the policy's terms and its formal tone, and it must not say anything the
+policy does not. It also states what is *not* protected. Encryption
 ([DECISIONS.md ADR-0018](DECISIONS.md#adr-0018-the-database-is-encrypted-with-a-key-the-android-keystore-holds))
 protects a copy of the file, not an unlocked phone, and saying less would let
 the word "encrypted" do work it has not earned.
@@ -15,33 +16,33 @@ the word "encrypted" do work it has not earned.
 
 ## What this app does with your data
 
-### We do not collect your information
+### Personal information we collect
 
-The app has no internet permission, no account, no analytics, no advertising and no crash reporting, and a check on every release refuses to build one that asks for the internet. Everything you record stays on your phone, under your control, and none of it reaches us.
+The app does not collect personal information. It has no internet permission, no account, no analytics, no advertising and no crash reporting. The information you record is stored on your phone, under your control, and is not transmitted to us or to any third party. Each release is checked automatically and cannot be built if it requests the internet permission. We receive personal information only if you email us, for example with a problem report: your email address and the contents of your message.
 
-### It leaves your phone only when you choose
+### How we share your personal information
 
-Two things send anything anywhere, and only when you ask. An export saves a backup, or a summary for a doctor, wherever you choose. A web search opens in your browser, after the app tells you exactly which words will be searched, and your browser may keep it in its history.
+We do not sell or share personal information. Information leaves your phone only at your request, in one of three ways. You may export a backup, or a summary for a doctor, to a location you select. You may request a web search from certain screens: the app displays the exact search terms and asks for your confirmation before it opens your browser. The search is performed by your browser, is subject to the privacy policies of your browser and of the search provider, and may be retained in your browser history. You may also send a problem report: the app displays the complete report before it opens your email app, and adds only the versions of the app and of Android to what you write. The report is processed by your email provider and by ours, which is Google.
 
-### The database is encrypted, with a key the phone keeps
+### Security
 
-Everything you record is kept in the app's private storage, in a database file encrypted with a key held by Android's secure key store. The key never leaves the phone and is not in your exports, so a copy of the file on its own cannot be read. Scheduled reminders are the one exception: until they are due, Android keeps their wording, which can name the predicted dates or a medicine, outside the encrypted file. Encryption does not protect an unlocked phone. Anyone using it can open the app and read what you recorded unless the app lock is on, and someone with full control of the phone, through root access or a forensic tool, may be able to use the key the way the app does.
+The information you record is stored in the app's private storage, in a database encrypted with a key held by Android's secure key store. The key does not leave the phone and is not in your exports, so a copy of the database file alone cannot be read. Scheduled reminders are an exception: until they are due, Android stores their wording, which may include predicted dates or the name of a medicine, outside the encrypted file. Encryption does not protect an unlocked phone. Any person using an unlocked phone can open the app and read your records unless the app lock is enabled. A person with full control of the phone, through root access or a forensic tool, may be able to use the key in the same way as the app.
 
-### Nothing is copied off the phone
+### Cloud backup and device transfer
 
-Android's cloud backup and device-to-device transfer are switched off for the app, so your records are never copied to a Google account or to a new phone. If you lose the phone, they are gone unless you exported them.
+Android's cloud backup and device-to-device transfer are disabled for the app. Your records are not copied to a Google account or to a new phone. If the phone is lost, records that have not been exported cannot be recovered.
 
-### Deleting really deletes
+### Retention and deletion
 
-You can delete a single day, condition or medicine at any time. Delete everything removes every record and reclaims the space, so the deleted entries are not left readable in the file. Uninstalling the app deletes everything it stored on the phone.
+Your records remain on your phone until you delete them. You may delete an individual day, condition or medicine at any time. The Delete everything option removes all records and reclaims the storage space, so that deleted entries do not remain readable in the file. Uninstalling the app deletes all information it stored on the phone. Exported files are not affected and remain where you saved them until you delete them. A problem report you email to us is used only to investigate the problem and to reply, and is deleted once the problem is resolved and within 12 months at the latest.
 
-### The activity log holds nothing you recorded
+### Activity log
 
-The app keeps a short log of what it did, such as "a prediction was computed" with a count of cycles. It stays on the phone, only in memory, so it is cleared when the app stops. You can read it and clear it in Settings.
+The app maintains a short log of its own operations, for example "a prediction was computed" together with a count of cycles. The log does not contain the information you record. It is held in memory on the phone and is cleared when the app stops. You may view and clear it in Settings.
 
-### Exports are yours to look after
+### Exported files
 
-An exported backup is a readable file wherever you save it, unless you protect it with a passphrase when you export it. A protected backup opens only with that passphrase, and nobody can recover a forgotten one. Once a backup is saved, it is under your control and the control of wherever you keep or send it.
+An exported backup is a readable file unless you protect it with a passphrase at the time of export. A protected backup can be opened only with that passphrase, and a forgotten passphrase cannot be recovered. A summary for a doctor is a readable file and does not include intercourse. Once saved, an exported file is under your control and that of any service or person with whom you store or share it.
 
 ---
 
@@ -149,10 +150,12 @@ The fix is in your device's own settings.
 Four, and nothing else:
 
 - **`POST_NOTIFICATIONS`** — the runtime prompt, asked for after you have
-  logged a cycle, or when you set a medicine reminder, whichever comes first.
-  Decline it and everything else still works. The app does not raise it again
-  on its own. Setting another medicine reminder asks again, until Android
-  stops showing the prompt, which it does once it has been declined twice.
+  logged a cycle, when you set a medicine reminder, or when you turn on a
+  notification setting, whichever comes first. Decline it and everything else
+  still works. The app does not raise it again on its own. Setting another
+  medicine reminder, or turning on a notification setting, asks again, until
+  Android stops showing the prompt, which it does once it has been declined
+  twice.
 - **`RECEIVE_BOOT_COMPLETED`** — granted at install with no prompt, so it is
   easy to miss when reviewing the app. It exists for one reason: Android drops
   every scheduled alarm when the phone restarts, so without it your reminders
